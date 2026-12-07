@@ -1,9 +1,11 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './Add.css'
 import { assets } from '../../assets/assets'
+import axios from "axios"
 
 const Add = () => {
 
+    const url = "http://localhost:4000";
     const [image, setImage] = useState(false);
     const [data, setData] = useState({
         name: "",
@@ -11,17 +13,53 @@ const Add = () => {
         price: "",
         category: "Salad"
     })
+    
     const onChangeHandler = (event) => {
         const name = event.target.name;
         const value = event.target.value;
         setData(data=>({...data,[name]:value}))
 
     }
+    const onSubmitHandler = async (event) => {
+        //not reloading the page when submitting the form
+        event.preventDefault();
+        //insert data into one form data
+        const formData = new FormData();
+        formData.append("name",data.name)
+        formData.append("description",data.description)
+        formData.append("price",Number(data.price))
+        formData.append("category",data.category)
+        formData.append("image",image)
+        //restore response from server. 
+        // using post because we created add api using post method
+        // endpoint where we will upload the product 
+        //add formdata so the field data will be sent. then it will be added in the database
+        //image will be stored in the backend folder 
+        const response = await axios.post(`${url/api/food/add}`,formData);
+        //if success, add if statement(reset state of form)
+        if (response.data.success) {
+            setData({
+                name: "",
+                description: "",
+                price: "",
+                category: "Salad"
+            })
+            // for resetting image 
+            setImage(false)
+        }
+        //if not success, add else statement 
+        else {
+
+        }
+
+
+    
+    }
 
   return (
     <div>
       <div className='add'>
-        <form className='flex-col'>
+        <form className='flex-col' onSubmit={onSubmitHandler}>
             <div className="add-img-upload flex-col">
                 <p>Upload Image</p>
                 <label htmlFor="image">
