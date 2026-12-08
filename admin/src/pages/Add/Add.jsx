@@ -35,7 +35,7 @@ const Add = () => {
         // endpoint where we will upload the product 
         //add formdata so the field data will be sent. then it will be added in the database
         //image will be stored in the backend folder 
-        const response = await axios.post(`${url/api/food/add}`,formData);
+        const response = await axios.post(`${url}/api/food/add`,formData);
         //if success, add if statement(reset state of form)
         if (response.data.success) {
             setData({
@@ -46,12 +46,13 @@ const Add = () => {
             })
             // for resetting image 
             setImage(false)
+            toast.success(response.data.message)
         }
         //if not success, add else statement 
         else {
+            toast.error(response.data.message)
 
         }
-
 
     
     }
